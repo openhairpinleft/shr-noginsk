@@ -1,4 +1,33 @@
+/* ════════════════════════════════════════════════════════════════
+   TYPOGRAPHY OPTIONS
+   Uncomment exactly ONE option below (and comment out the others).
+   Each option sets: @import, --app-font-sans, --app-font-serif,
+   and the typographic overrides block that follows it.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── OPTION 1 (ACTIVE): Playfair Display + Inter ────────────────
+   Classic editorial. Warm, confident, fine-art gallery standard.
+   Playfair's ink-trap serifs + Inter's neutral readability.       */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
+
+/* ── OPTION 2 (commented): Cormorant Garant + Jost ─────────────
+   High fashion, razor-thin. The most rarefied of the three.
+   Wide letter-spacing on headings gives a haute-couture quality.
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap');
+*/
+
+/* ── OPTION 3 (commented): EB Garamond + Raleway ───────────────
+   Old-master warmth meets Art Deco precision. Garamond gives
+   depth and history; Raleway's geometry feels curated and clean.
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@300;400;500&display=swap');
+*/
+
+/* ── OPTION 4 (commented): Libre Caslon Display + DM Sans ──────
+   Maximum contrast between a bold, ink-heavy display serif and a
+   crisp, no-nonsense sans. Contemporary art-institution feel.
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=DM+Sans:wght@300;400;500&display=swap');
+*/
+
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -51,8 +80,24 @@
 }
 
 :root {
+  /* ── OPTION 1 (ACTIVE): Playfair Display + Inter */
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: 'Playfair Display', serif;
+
+  /* ── OPTION 2: Cormorant Garant + Jost
+  --app-font-sans: 'Jost', sans-serif;
+  --app-font-serif: 'Cormorant Garant', serif;
+  */
+
+  /* ── OPTION 3: EB Garamond + Raleway
+  --app-font-sans: 'Raleway', sans-serif;
+  --app-font-serif: 'EB Garamond', serif;
+  */
+
+  /* ── OPTION 4: Libre Caslon Display + DM Sans
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-serif: 'Libre Caslon Display', serif;
+  */
   --app-font-mono: Menlo, monospace;
   --radius: 0;
 
@@ -97,17 +142,48 @@
   --sidebar-ring: 30 20% 15%;
 }
 
+/* ════════════════════════════════════════════════════════════════
+   PER-OPTION TYPOGRAPHIC OVERRIDES
+   Uncomment the block that matches your chosen font option above.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── OPTION 1 overrides (ACTIVE): Playfair Display + Inter ────── */
 @layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
-  }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-normal;
-  }
+  * { @apply border-border; }
+  body { @apply font-sans antialiased bg-background text-foreground; font-size: 1rem; line-height: 1.7; letter-spacing: 0.01em; }
+  h1, h2, h3, h4, h5, h6 { @apply font-serif font-normal; letter-spacing: -0.01em; }
+  nav a, .nav-label { letter-spacing: 0.1em; }
 }
+
+/* ── OPTION 2 overrides: Cormorant Garant + Jost ────────────────
+   Razor-thin headings, very open tracking, condensed body size.
+@layer base {
+  * { @apply border-border; }
+  body { @apply font-sans antialiased bg-background text-foreground; font-size: 0.9375rem; line-height: 1.75; letter-spacing: 0.025em; font-weight: 300; }
+  h1, h2, h3, h4, h5, h6 { @apply font-serif; font-weight: 300; letter-spacing: 0.05em; font-style: italic; }
+  nav a, .nav-label { letter-spacing: 0.18em; font-weight: 200; font-size: 0.75rem; }
+}
+*/
+
+/* ── OPTION 3 overrides: EB Garamond + Raleway ──────────────────
+   Warmer body size, traditional tracking, Art Deco nav spacing.
+@layer base {
+  * { @apply border-border; }
+  body { @apply font-sans antialiased bg-background text-foreground; font-size: 1rem; line-height: 1.72; letter-spacing: 0.015em; font-weight: 300; }
+  h1, h2, h3, h4, h5, h6 { @apply font-serif font-normal; letter-spacing: 0em; }
+  nav a, .nav-label { letter-spacing: 0.22em; font-weight: 300; font-size: 0.7rem; }
+}
+*/
+
+/* ── OPTION 4 overrides: Libre Caslon Display + DM Sans ─────────
+   Bold high-contrast headings, tight tracking, neutral body.
+@layer base {
+  * { @apply border-border; }
+  body { @apply font-sans antialiased bg-background text-foreground; font-size: 0.9375rem; line-height: 1.68; letter-spacing: 0.005em; }
+  h1, h2, h3, h4, h5, h6 { @apply font-serif font-normal; letter-spacing: -0.03em; }
+  nav a, .nav-label { letter-spacing: 0.13em; font-weight: 400; font-size: 0.75rem; }
+}
+*/
 
 /* Custom classes for the grid */
 .artwork-grid {
