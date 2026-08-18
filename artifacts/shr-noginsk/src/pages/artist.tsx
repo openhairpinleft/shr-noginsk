@@ -47,10 +47,14 @@ function Lightbox({
     return () => window.removeEventListener('keydown', handleKey);
   }, [onClose, onPrev, onNext]);
 
-  // Prevent body scroll while lightbox is open
+  // Prevent body scroll and blur page content while lightbox is open
   useEffect(() => {
     document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = ''; };
+    document.body.classList.add('has-lightbox');
+    return () => {
+      document.body.style.overflow = '';
+      document.body.classList.remove('has-lightbox');
+    };
   }, []);
 
   return (

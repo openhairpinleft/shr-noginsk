@@ -246,6 +246,15 @@
 }
 
 /* ── Lightbox ─────────────────────────────────────────────── */
+/* ── Blur page content behind open lightbox ────────────────────── */
+body.has-lightbox header,
+body.has-lightbox main,
+body.has-lightbox footer {
+  filter: blur(6px) brightness(0.65);
+  transition: filter 0.28s ease;
+  will-change: filter;
+}
+
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
