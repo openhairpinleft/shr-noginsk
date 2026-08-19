@@ -5,11 +5,12 @@ import { defineConfig } from 'vite';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
-const rawPort = process.env.PORT;
+const isProductionBuild = process.argv.includes('build');
+const rawPort = process.env.PORT ?? (isProductionBuild ? '4173' : undefined);
 
 if (!rawPort) {
   throw new Error(
-    'PORT environment variable is required but was not provided.',
+    'PORT environment variable is required when running the development or preview server.',
   );
 }
 
@@ -19,11 +20,11 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-const basePath = process.env.BASE_PATH;
+const basePath = process.env.BASE_PATH ?? (isProductionBuild ? '/' : undefined);
 
 if (!basePath) {
   throw new Error(
-    'BASE_PATH environment variable is required but was not provided.',
+    'BASE_PATH environment variable is required when running the development or preview server.',
   );
 }
 

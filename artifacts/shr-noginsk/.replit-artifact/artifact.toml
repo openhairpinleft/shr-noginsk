@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "СХР Ногинское отделение"
+description = "Статический сайт Ногинского отделения Союза Художников России. Содержит страницы: Главная, О нас, Художники, Страница художника, Новости, Контакты. Контент обновляется через Google Sheets → JSON. Страница художника содержит сетку-плитку работ без пробелов с уникальным раскладом для каждого художника."
+version = "1.0.0"
+id = "artifacts/shr-noginsk"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22699
+
+[services.development]
+run = "pnpm --filter @workspace/shr-noginsk run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/shr-noginsk", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/shr-noginsk/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22699"
+BASE_PATH = "/"
