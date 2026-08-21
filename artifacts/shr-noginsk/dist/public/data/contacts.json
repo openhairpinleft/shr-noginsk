@@ -1,0 +1,13 @@
+{
+  "address": "142400, Московская область, г. Ногинск, ул. Советской Конституции, д. 73",
+  "phone": "+7 (496) 514-12-34",
+  "email": "noginsk@shr.su",
+  "schedule": "Пн–Пт: 10:00–18:00, Сб: 11:00–16:00, Вс: выходной",
+  "mapEmbedUrl": "",
+  "socialLinks": {
+    "vk": "https://vk.com/shr_noginsk",
+    "telegram": "https://t.me/shr_noginsk"
+  },
+  "galleryAddress": "142400, г. Ногинск, Культурный центр «Глухово», ул. Рабочая, д. 85",
+  "gallerySchedule": "Вт–Вс: 11:00–19:00, Пн: выходной"
+}
